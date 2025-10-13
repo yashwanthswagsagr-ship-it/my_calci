@@ -2,17 +2,19 @@
 Unit Tests for Calculator
 Students start with 2 passing tests, then add more
 """
+
 import pytest
-from src.calculator import add, divide, multiply, subtract
+from src.calculator import add, divide, multiply, power, square_root, subtract
+
 
 class TestBasicOperations:
     """Test basic arithmetic operations"""
-    
+
     def test_add_positive_numbers(self):
         """Test adding positive numbers"""
         assert add(2, 3) == 5
         assert add(10, 15) == 25
-    
+
     def test_subtract_positive_numbers(self):
         """Test subtracting positive numbers"""
         assert subtract(5, 3) == 2
@@ -29,7 +31,7 @@ class TestBasicOperations:
         assert subtract(-5, -3) == -2
 
     class TestMultiplyDivide:
-         """Test multiplication and division operations"""
+        """Test multiplication and division operations"""
 
     def test_multiply_positive_numbers(self):
         """Test multiplying positive numbers"""
@@ -55,3 +57,30 @@ class TestBasicOperations:
         """Test dividing negative numbers"""
         assert divide(-10, 2) == -5
         assert divide(-12, -3) == 4
+
+
+class TestAdvancedOperations:
+    """Test power and square root operations"""
+
+    def test_power_positive_numbers(self):
+        """Test power with positive numbers"""
+        assert power(2, 3) == 8
+        assert power(5, 2) == 25
+
+    def test_power_zero_exponent(self):
+        """Test power with zero exponent"""
+        assert power(5, 0) == 1
+        assert power(0, 0) == 1
+
+    def test_square_root_positive_numbers(self):
+        """Test square root of positive numbers"""
+        assert square_root(4) == 2
+        assert square_root(9) == 3
+        assert square_root(16) == 4
+
+    def test_square_root_negative_raises_error(self):
+        """Test that square root of negative raises Value Error"""
+        with pytest.raises(ValueError):
+            square_root(-4)
+        with pytest.raises(ValueError):
+            square_root(-1)
